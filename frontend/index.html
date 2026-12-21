@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheme Saathi</title>
+<meta name="description" content="Tell it your situation in your own language. It finds government schemes that may apply, verifies every eligibility rule against official sources, and prepares your documents and next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">S</span>
+    <div>
+      <h1 id="t-title">Scheme Saathi</h1>
+      <p id="t-sub">Your citizen service navigator</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="pill" id="btn-plan" type="button"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="hi">हिं</button>
+    </div>
+  </div>
+</header>
+
+<div class="banner" id="demo-note"></div>
+
+<main class="layout">
+  <section class="chat" aria-label="Conversation">
+    <div class="consent" id="consent-box">
+      <label><input type="checkbox" id="consent"> <span id="t-consent"></span></label>
+      <button type="button" class="link" id="btn-erase"></button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="examples"></div>
+    <form class="composer" id="composer">
+      <button type="button" class="icon" id="btn-mic" aria-label="Speak" title="Speak">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <textarea id="msg" rows="2" maxlength="2000"></textarea>
+      <button type="submit" class="send" id="btn-send"></button>
+    </form>
+    <label class="speak"><input type="checkbox" id="speak"> <span id="t-speak"></span></label>
+  </section>
+
+  <section class="results" aria-label="Results">
+    <div id="profile" class="profile"></div>
+    <div id="summary" class="summary"></div>
+    <div id="cards"></div>
+    <details id="others" class="others" hidden><summary id="t-others"></summary><div id="cards-other"></div></details>
+    <details class="demo" id="demo">
+      <summary id="t-demo"></summary>
+      <p class="muted" id="t-demo-help"></p>
+      <div class="demo-row">
+        <select id="demo-scheme"></select>
+        <button type="button" data-fault="stale" class="btn small"></button>
+        <button type="button" data-fault="unrecoverable" class="btn small"></button>
+        <button type="button" data-fault="conflict" class="btn small"></button>
+        <button type="button" data-fault="clear" class="btn small ghost"></button>
+      </div>
+    </details>
+  </section>
+</main>
+
+<aside class="drawer" id="trace-drawer">
+  <button type="button" class="drawer-toggle" id="trace-toggle"></button>
+  <ol id="trace" class="trace"></ol>
+</aside>
+
+<dialog id="dlg"></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

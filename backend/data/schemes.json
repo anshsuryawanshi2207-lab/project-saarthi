@@ -1,0 +1,459 @@
+{
+  "_meta": {
+    "note": "MVP demo corpus. Written from general knowledge of public schemes; every record MUST be re-verified against the official source and its dates refreshed before any real use. 'last_checked' is the date a human last verified the record.",
+    "stale_after_days": 180
+  },
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "name": "PM-KISAN Samman Nidhi",
+      "name_hi": "पीएम-किसान सम्मान निधि",
+      "authority": "Ministry of Agriculture & Farmers Welfare",
+      "level": "central", "state": null,
+      "category": "agriculture",
+      "audience": ["farmer"],
+      "benefit_en": "Income support of Rs 6,000 per year in three instalments, paid directly to the bank account.",
+      "benefit_hi": "प्रति वर्ष ₹6,000 की आय सहायता, तीन किस्तों में सीधे बैंक खाते में।",
+      "summary_en": "Income support for landholding farmer families. Cultivable land in own name; institutional landholders and income tax payers are excluded.",
+      "summary_hi": "भूमिधारक किसान परिवारों के लिए आय सहायता। किसान सम्मान निधि खेती जमीन।",
+      "tags": ["farmer", "kisan", "agriculture", "land", "income support", "farm"],
+      "source": {"url": "https://pmkisan.gov.in", "title": "PM-KISAN operational guidelines", "effective_date": "2019-02-24", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/pm-kisan", "title": "myScheme listing", "last_checked": "2026-12-14"}],
+      "criteria": [
+        {"id": "land", "field": "owns_land", "op": "is_true", "verify": true, "verify_note": "Land records (khatauni / 7-12 extract) are checked at the portal or CSC.",
+         "label_en": "Owns cultivable land", "label_hi": "खेती योग्य जमीन का मालिक",
+         "clause": "Eligible: landholder farmer families with cultivable land in their name."},
+        {"id": "tax", "field": "income_tax_payer", "op": "is_false",
+         "label_en": "Not an income-tax payer", "label_hi": "आयकर दाता नहीं",
+         "clause": "Excluded: persons who paid income tax in the last assessment year."}
+      ],
+      "documents": [
+        {"name": "Land ownership record (Khatauni / 7-12 / Khasra)", "name_hi": "भूमि अभिलेख (खतौनी / 7-12 / खसरा)", "where": "Tehsil / Revenue office or state land-records portal", "where_hi": "तहसील / राजस्व कार्यालय या राज्य भूलेख पोर्टल"},
+        {"name": "Bank passbook (account in your name)", "name_hi": "बैंक पासबुक (आपके नाम का खाता)", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"},
+        {"name": "Aadhaar card (keep it with you; never share the number or OTP here)", "name_hi": "आधार कार्ड (अपने पास रखें; नंबर या OTP यहाँ साझा न करें)", "where": "Already issued; update at an Aadhaar centre if needed", "where_hi": "पहले से जारी; ज़रूरत हो तो आधार केंद्र पर अपडेट करें"},
+        {"name": "Mobile number linked to the bank account", "name_hi": "बैंक खाते से जुड़ा मोबाइल नंबर", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"}
+      ],
+      "apply": {"mode": "Online portal or CSC", "url": "https://pmkisan.gov.in", "steps": ["Open the Farmers Corner on the portal or visit a CSC.", "Choose New Farmer Registration and enter details.", "Upload / show land and bank details.", "Note the registration number and follow up on the status."]}
+    },
+    {
+      "id": "pmjay",
+      "name": "Ayushman Bharat PM-JAY",
+      "name_hi": "आयुष्मान भारत पीएम-जय",
+      "authority": "National Health Authority",
+      "level": "central", "state": null,
+      "category": "health",
+      "audience": ["any"],
+      "benefit_en": "Health cover of up to Rs 5 lakh per family per year for secondary and tertiary hospital care.",
+      "benefit_hi": "प्रति परिवार प्रति वर्ष ₹5 लाख तक का अस्पताल उपचार कवर।",
+      "summary_en": "Cashless hospital cover for poor and vulnerable families identified through the SECC deprivation and occupational categories.",
+      "summary_hi": "गरीब और कमजोर परिवारों के लिए कैशलेस अस्पताल बीमा स्वास्थ्य आयुष्मान कार्ड।",
+      "tags": ["health", "hospital", "insurance", "poor", "bpl", "ayushman card"],
+      "source": {"url": "https://pmjay.gov.in", "title": "PM-JAY eligibility", "effective_date": "2018-09-23", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/ab-pmjay", "title": "myScheme listing", "last_checked": "2026-12-12"}],
+      "criteria": [
+        {"id": "bpl", "field": "is_bpl", "op": "is_true", "verify": true, "verify_note": "Check the family name in the beneficiary list at pmjay.gov.in or a CSC.",
+         "label_en": "Household in a poor / vulnerable category (BPL used as a proxy)", "label_hi": "गरीब / कमजोर श्रेणी का परिवार (BPL को आधार माना गया)",
+         "clause": "Eligibility is based on deprivation and occupational categories of SECC 2011 (and state lists)."}
+      ],
+      "documents": [
+        {"name": "Ration card", "name_hi": "राशन कार्ड", "where": "Food & Civil Supplies department", "where_hi": "खाद्य एवं नागरिक आपूर्ति विभाग"},
+        {"name": "Aadhaar card or other government photo ID", "name_hi": "आधार कार्ड या अन्य सरकारी फोटो पहचान पत्र", "where": "Already issued", "where_hi": "पहले से जारी"}
+      ],
+      "apply": {"mode": "Empanelled hospital Ayushman Mitra or CSC", "url": "https://pmjay.gov.in", "steps": ["Check your name on the beneficiary portal.", "Visit a CSC or empanelled hospital help desk with ID.", "Complete e-KYC to get the Ayushman card."]}
+    },
+    {
+      "id": "vay_vandana",
+      "name": "Ayushman Vay Vandana (age 70+)",
+      "name_hi": "आयुष्मान वय वंदना (70+ आयु)",
+      "authority": "National Health Authority",
+      "level": "central", "state": null,
+      "category": "health",
+      "audience": ["any"],
+      "benefit_en": "Health cover of up to Rs 5 lakh per year for senior citizens aged 70 and above, regardless of income.",
+      "benefit_hi": "70 वर्ष और अधिक आयु के वरिष्ठ नागरिकों के लिए आय की परवाह किए बिना ₹5 लाख तक का वार्षिक कवर।",
+      "summary_en": "Health insurance for all senior citizens aged 70 years and above under Ayushman Bharat, irrespective of income.",
+      "summary_hi": "70 साल से ऊपर के सभी वरिष्ठ नागरिकों के लिए स्वास्थ्य बीमा बुजुर्ग।",
+      "tags": ["senior citizen", "elderly", "old age", "health", "insurance", "70"],
+      "source": {"url": "https://pmjay.gov.in", "title": "Ayushman Vay Vandana card", "effective_date": "2024-10-29", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in", "title": "myScheme listing", "last_checked": "2026-12-12"}],
+      "criteria": [
+        {"id": "age", "field": "age", "op": "gte", "value": 70,
+         "label_en": "Age 70 or above", "label_hi": "आयु 70 वर्ष या अधिक",
+         "clause": "All citizens aged 70 years and above are eligible irrespective of income."}
+      ],
+      "documents": [
+        {"name": "Age proof (Aadhaar / birth certificate)", "name_hi": "आयु प्रमाण (आधार / जन्म प्रमाण पत्र)", "where": "Already issued", "where_hi": "पहले से जारी"},
+        {"name": "Mobile number for e-KYC", "name_hi": "e-KYC के लिए मोबाइल नंबर", "where": "Your own phone", "where_hi": "आपका फोन"}
+      ],
+      "apply": {"mode": "Online or CSC", "url": "https://pmjay.gov.in", "steps": ["Register on the PM-JAY portal / app or visit a CSC.", "Complete e-KYC.", "Download the Vay Vandana card."]}
+    },
+    {
+      "id": "apy",
+      "name": "Atal Pension Yojana",
+      "name_hi": "अटल पेंशन योजना",
+      "authority": "PFRDA",
+      "level": "central", "state": null,
+      "category": "pension",
+      "audience": ["any"],
+      "benefit_en": "Guaranteed monthly pension of Rs 1,000 to Rs 5,000 after age 60, based on the contribution.",
+      "benefit_hi": "योगदान के आधार पर 60 वर्ष के बाद ₹1,000 से ₹5,000 मासिक पेंशन।",
+      "summary_en": "Voluntary pension scheme for unorganised-sector workers aged 18 to 40 with a bank account. Income tax payers are not eligible.",
+      "summary_hi": "असंगठित क्षेत्र के 18 से 40 वर्ष के लोगों के लिए पेंशन योजना बैंक खाता।",
+      "tags": ["pension", "retirement", "savings", "unorganised", "worker"],
+      "source": {"url": "https://www.npstrust.org.in/content/atal-pension-yojana-apy", "title": "APY scheme details", "effective_date": "2015-06-01", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/apy", "title": "myScheme listing", "last_checked": "2026-12-10"}],
+      "criteria": [
+        {"id": "age", "field": "age", "op": "between", "value": [18, 40],
+         "label_en": "Age between 18 and 40", "label_hi": "आयु 18 से 40 वर्ष के बीच",
+         "clause": "Any citizen of India between 18 and 40 years can join."},
+        {"id": "bank", "field": "has_bank_account", "op": "is_true",
+         "label_en": "Has a savings bank account", "label_hi": "बचत बैंक खाता है",
+         "clause": "Applicant must have a savings bank / post office account."},
+        {"id": "tax", "field": "income_tax_payer", "op": "is_false",
+         "label_en": "Not an income-tax payer", "label_hi": "आयकर दाता नहीं",
+         "clause": "From 1 Oct 2022, income tax payers are not eligible to join."}
+      ],
+      "documents": [
+        {"name": "Savings bank account details", "name_hi": "बचत बैंक खाते का विवरण", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"},
+        {"name": "Mobile number", "name_hi": "मोबाइल नंबर", "where": "Your own phone", "where_hi": "आपका फोन"},
+        {"name": "Nominee details", "name_hi": "नामांकित व्यक्ति का विवरण", "where": "Fill at the bank", "where_hi": "बैंक में भरें"}
+      ],
+      "apply": {"mode": "Bank branch or net banking", "url": "https://www.npstrust.org.in/content/atal-pension-yojana-apy", "steps": ["Visit your bank branch or open net banking.", "Choose APY and a pension amount.", "Authorise auto-debit from the account."]}
+    },
+    {
+      "id": "pmsby",
+      "name": "PM Suraksha Bima Yojana",
+      "name_hi": "प्रधानमंत्री सुरक्षा बीमा योजना",
+      "authority": "Ministry of Finance",
+      "level": "central", "state": null,
+      "category": "insurance",
+      "audience": ["any"],
+      "benefit_en": "Accident insurance of Rs 2 lakh (death / full disability) for a premium of Rs 20 per year.",
+      "benefit_hi": "₹20 वार्षिक प्रीमियम पर ₹2 लाख का दुर्घटना बीमा।",
+      "summary_en": "Low-cost accidental death and disability insurance for bank account holders aged 18 to 70.",
+      "summary_hi": "18 से 70 वर्ष के बैंक खाताधारकों के लिए दुर्घटना बीमा।",
+      "tags": ["accident", "insurance", "bank", "low cost"],
+      "source": {"url": "https://jansuraksha.gov.in", "title": "PMSBY scheme", "effective_date": "2015-05-09", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/pmsby", "title": "myScheme listing", "last_checked": "2026-12-10"}],
+      "criteria": [
+        {"id": "age", "field": "age", "op": "between", "value": [18, 70],
+         "label_en": "Age between 18 and 70", "label_hi": "आयु 18 से 70 वर्ष के बीच",
+         "clause": "Open to bank account holders aged 18 to 70 years."},
+        {"id": "bank", "field": "has_bank_account", "op": "is_true",
+         "label_en": "Has a bank account", "label_hi": "बैंक खाता है",
+         "clause": "Applicant should have a bank account with auto-debit consent."}
+      ],
+      "documents": [
+        {"name": "Bank account details", "name_hi": "बैंक खाते का विवरण", "where": "Your bank branch or net banking", "where_hi": "बैंक शाखा या नेट बैंकिंग"},
+        {"name": "Aadhaar-linked KYC", "name_hi": "आधार से जुड़ा KYC", "where": "Already completed with the bank", "where_hi": "बैंक में पहले से पूरा"}
+      ],
+      "apply": {"mode": "Bank branch or net banking", "url": "https://jansuraksha.gov.in", "steps": ["Ask your bank for the PMSBY form or use net banking.", "Give auto-debit consent for the Rs 20 premium."]}
+    },
+    {
+      "id": "ignwps",
+      "name": "Indira Gandhi National Widow Pension Scheme",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना",
+      "authority": "Ministry of Rural Development (NSAP)",
+      "level": "central", "state": null,
+      "category": "pension",
+      "audience": ["any"],
+      "benefit_en": "Monthly pension for widows from poor households (states often add a top-up).",
+      "benefit_hi": "गरीब परिवारों की विधवाओं के लिए मासिक पेंशन (राज्य अक्सर अतिरिक्त राशि जोड़ते हैं)।",
+      "summary_en": "Monthly pension under NSAP for widows aged 40 to 79 from below-poverty-line households.",
+      "summary_hi": "40 से 79 वर्ष की बीपीएल विधवाओं के लिए मासिक पेंशन विधवा पेंशन।",
+      "tags": ["widow", "pension", "bpl", "women", "nsap"],
+      "source": {"url": "https://nsap.nic.in", "title": "NSAP guidelines", "effective_date": "2007-02-19", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/ignwps", "title": "myScheme listing", "last_checked": "2026-12-11"}],
+      "criteria": [
+        {"id": "widow", "field": "is_widow", "op": "is_true",
+         "label_en": "Is a widow", "label_hi": "विधवा है",
+         "clause": "Applicant must be a widow."},
+        {"id": "age", "field": "age", "op": "between", "value": [40, 79],
+         "label_en": "Age between 40 and 79", "label_hi": "आयु 40 से 79 वर्ष के बीच",
+         "clause": "Age of the applicant must be between 40 and 79 years."},
+        {"id": "bpl", "field": "is_bpl", "op": "is_true", "verify": true, "verify_note": "BPL status is confirmed against the state BPL list.",
+         "label_en": "Belongs to a BPL household", "label_hi": "बीपीएल परिवार से है",
+         "clause": "Applicant must belong to a household below the poverty line as per state norms."}
+      ],
+      "documents": [
+        {"name": "Husband's death certificate", "name_hi": "पति का मृत्यु प्रमाण पत्र", "where": "Municipality / Gram Panchayat registrar", "where_hi": "नगरपालिका / ग्राम पंचायत रजिस्ट्रार"},
+        {"name": "BPL card or income certificate", "name_hi": "बीपीएल कार्ड या आय प्रमाण पत्र", "where": "Tehsil / Block office", "where_hi": "तहसील / ब्लॉक कार्यालय"},
+        {"name": "Age proof", "name_hi": "आयु प्रमाण", "where": "Already issued", "where_hi": "पहले से जारी"},
+        {"name": "Bank / post office passbook", "name_hi": "बैंक / डाकघर पासबुक", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"}
+      ],
+      "apply": {"mode": "Block / Panchayat office or state social-welfare portal", "url": "https://nsap.nic.in", "steps": ["Collect the documents.", "Submit the form at the Panchayat / Block office or state portal.", "Keep the acknowledgement for follow-up."]}
+    },
+    {
+      "id": "ignoaps",
+      "name": "Indira Gandhi National Old Age Pension Scheme",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+      "authority": "Ministry of Rural Development (NSAP)",
+      "level": "central", "state": null,
+      "category": "pension",
+      "audience": ["any"],
+      "benefit_en": "Monthly old-age pension for senior citizens in BPL households (higher amount from age 80).",
+      "benefit_hi": "बीपीएल परिवारों के वरिष्ठ नागरिकों के लिए मासिक वृद्धावस्था पेंशन (80 वर्ष से अधिक राशि)।",
+      "summary_en": "Monthly pension under NSAP for people aged 60 and above from below-poverty-line households.",
+      "summary_hi": "60 वर्ष या अधिक आयु के बीपीएल परिवार के बुजुर्गों के लिए वृद्धावस्था पेंशन।",
+      "tags": ["old age", "elderly", "senior citizen", "pension", "bpl", "nsap"],
+      "source": {"url": "https://nsap.nic.in", "title": "NSAP guidelines", "effective_date": "2007-02-19", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/ignoaps", "title": "myScheme listing", "last_checked": "2026-12-11"}],
+      "criteria": [
+        {"id": "age", "field": "age", "op": "gte", "value": 60,
+         "label_en": "Age 60 or above", "label_hi": "आयु 60 वर्ष या अधिक",
+         "clause": "Applicant must be 60 years of age or above."},
+        {"id": "bpl", "field": "is_bpl", "op": "is_true", "verify": true, "verify_note": "BPL status is confirmed against the state BPL list.",
+         "label_en": "Belongs to a BPL household", "label_hi": "बीपीएल परिवार से है",
+         "clause": "Applicant must belong to a household below the poverty line as per state norms."}
+      ],
+      "documents": [
+        {"name": "Age proof", "name_hi": "आयु प्रमाण", "where": "Already issued", "where_hi": "पहले से जारी"},
+        {"name": "BPL card or income certificate", "name_hi": "बीपीएल कार्ड या आय प्रमाण पत्र", "where": "Tehsil / Block office", "where_hi": "तहसील / ब्लॉक कार्यालय"},
+        {"name": "Bank / post office passbook", "name_hi": "बैंक / डाकघर पासबुक", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"}
+      ],
+      "apply": {"mode": "Block / Panchayat office or state social-welfare portal", "url": "https://nsap.nic.in", "steps": ["Collect the documents.", "Submit the form at the Panchayat / Block office or state portal.", "Keep the acknowledgement for follow-up."]}
+    },
+    {
+      "id": "csss",
+      "name": "Central Sector Scholarship for College & University Students",
+      "name_hi": "कॉलेज एवं विश्वविद्यालय छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति",
+      "authority": "Department of Higher Education, MoE",
+      "level": "central", "state": null,
+      "category": "education",
+      "audience": ["student"],
+      "benefit_en": "Annual scholarship for meritorious undergraduate and postgraduate students from low-income families.",
+      "benefit_hi": "कम आय वाले परिवारों के मेधावी स्नातक/स्नातकोत्तर छात्रों के लिए वार्षिक छात्रवृत्ति।",
+      "summary_en": "Merit scholarship for students above the 80th percentile in Class 12 board results, regular degree course, family income up to Rs 4.5 lakh.",
+      "summary_hi": "कक्षा 12 में 80 परसेंटाइल से ऊपर, परिवार की आय 4.5 लाख तक, छात्रवृत्ति स्कॉलरशिप कॉलेज।",
+      "tags": ["scholarship", "student", "college", "merit", "education", "undergraduate", "engineering"],
+      "source": {"url": "https://scholarships.gov.in", "title": "National Scholarship Portal: CSSS", "effective_date": "2022-04-01", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/csss", "title": "myScheme listing", "last_checked": "2026-12-13"}],
+      "criteria": [
+        {"id": "student", "field": "is_student", "op": "is_true",
+         "label_en": "Currently a student", "label_hi": "वर्तमान में छात्र है",
+         "clause": "Student pursuing a regular course at a college / university."},
+        {"id": "level", "field": "education_level", "op": "in", "value": ["ug", "pg"],
+         "label_en": "Studying at degree level (UG / PG)", "label_hi": "डिग्री स्तर (UG / PG) में पढ़ रहा है",
+         "clause": "Regular degree courses at UG / PG level."},
+        {"id": "income", "field": "income_annual", "op": "lte", "value": 450000,
+         "label_en": "Family income up to Rs 4.5 lakh per year", "label_hi": "पारिवारिक आय ₹4.5 लाख प्रति वर्ष तक",
+         "clause": "Parental / family income must not exceed Rs 4.5 lakh per annum."},
+        {"id": "marks", "field": "class12_percent", "op": "gte", "value": 80, "verify": true,
+         "verify_note": "The official rule is the 80th percentile of the board and stream, not a percentage. Your percentage is only a screening proxy; check the cut-off on the portal.",
+         "label_en": "Class 12 result in the top bracket (80th percentile; % used as proxy)", "label_hi": "कक्षा 12 में शीर्ष वर्ग (80 परसेंटाइल; % को आधार माना गया)",
+         "clause": "Must be above the 80th percentile of successful candidates in the Class 12 board exam of the respective stream."}
+      ],
+      "documents": [
+        {"name": "Class 12 marksheet", "name_hi": "कक्षा 12 की अंकतालिका", "where": "Your school / board", "where_hi": "आपका स्कूल / बोर्ड"},
+        {"name": "Income certificate", "name_hi": "आय प्रमाण पत्र", "where": "Tehsil office / state e-district portal", "where_hi": "तहसील कार्यालय / राज्य ई-डिस्ट्रिक्ट पोर्टल"},
+        {"name": "Current institute bonafide / admission proof", "name_hi": "वर्तमान संस्थान का बोनाफाइड / प्रवेश प्रमाण", "where": "Your college office", "where_hi": "आपके कॉलेज का कार्यालय"},
+        {"name": "Bank passbook (student's account)", "name_hi": "बैंक पासबुक (छात्र का खाता)", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"}
+      ],
+      "apply": {"mode": "National Scholarship Portal", "url": "https://scholarships.gov.in", "steps": ["Register on the National Scholarship Portal (one-time registration).", "Fill the application and upload documents.", "Get it verified by your institute nodal officer.", "Track the status on the portal."]}
+    },
+    {
+      "id": "psms_sc",
+      "name": "Post Matric Scholarship for SC Students",
+      "name_hi": "अनुसूचित जाति छात्रों के लिए पोस्ट मैट्रिक छात्रवृत्ति",
+      "authority": "Dept. of Social Justice & Empowerment",
+      "level": "central", "state": null,
+      "category": "education",
+      "audience": ["student"],
+      "benefit_en": "Tuition fee reimbursement and maintenance allowance for SC students studying after Class 10.",
+      "benefit_hi": "कक्षा 10 के बाद पढ़ने वाले अनुसूचित जाति छात्रों के लिए ट्यूशन फीस और रखरखाव भत्ता।",
+      "summary_en": "Financial assistance to Scheduled Caste students at post-matric level whose parental income is up to Rs 2.5 lakh per year.",
+      "summary_hi": "अनुसूचित जाति के छात्रों को मैट्रिक के बाद सहायता छात्रवृत्ति स्कॉलरशिप आय 2.5 लाख।",
+      "tags": ["scholarship", "sc", "scheduled caste", "student", "post matric", "education"],
+      "source": {"url": "https://scholarships.gov.in", "title": "National Scholarship Portal: Post Matric (SC)", "effective_date": "2021-12-01", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://socialjustice.gov.in", "title": "Dept. of Social Justice", "last_checked": "2026-12-10"}],
+      "criteria": [
+        {"id": "cat", "field": "category", "op": "eq", "value": "SC",
+         "label_en": "Belongs to the Scheduled Caste category", "label_hi": "अनुसूचित जाति वर्ग से है",
+         "clause": "Applicant must belong to a Scheduled Caste."},
+        {"id": "student", "field": "is_student", "op": "is_true",
+         "label_en": "Studying after Class 10", "label_hi": "कक्षा 10 के बाद पढ़ रहा है",
+         "clause": "Pursuing a recognised post-matric course."},
+        {"id": "income", "field": "income_annual", "op": "lte", "value": 250000,
+         "label_en": "Family income up to Rs 2.5 lakh per year", "label_hi": "पारिवारिक आय ₹2.5 लाख प्रति वर्ष तक",
+         "clause": "Total parental income must not exceed Rs 2.5 lakh per annum."}
+      ],
+      "documents": [
+        {"name": "Caste certificate", "name_hi": "जाति प्रमाण पत्र", "where": "Tehsil office / state e-district portal", "where_hi": "तहसील कार्यालय / राज्य ई-डिस्ट्रिक्ट पोर्टल"},
+        {"name": "Income certificate", "name_hi": "आय प्रमाण पत्र", "where": "Tehsil office / state e-district portal", "where_hi": "तहसील कार्यालय / राज्य ई-डिस्ट्रिक्ट पोर्टल"},
+        {"name": "Previous year marksheet", "name_hi": "पिछले वर्ष की अंकतालिका", "where": "Your institute", "where_hi": "आपका संस्थान"},
+        {"name": "Bank passbook (student's account)", "name_hi": "बैंक पासबुक (छात्र का खाता)", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"}
+      ],
+      "apply": {"mode": "National Scholarship Portal", "url": "https://scholarships.gov.in", "steps": ["Register on the National Scholarship Portal.", "Fill the form and upload documents.", "Institute and district nodal officers verify it."]}
+    },
+    {
+      "id": "mp_medhavi",
+      "name": "Mukhyamantri Medhavi Vidyarthi Yojana (Madhya Pradesh)",
+      "name_hi": "मुख्यमंत्री मेधावी विद्यार्थी योजना (मध्य प्रदेश)",
+      "authority": "Government of Madhya Pradesh, Higher Education Dept.",
+      "level": "state", "state": "Madhya Pradesh",
+      "category": "education",
+      "audience": ["student"],
+      "benefit_en": "Fee support for meritorious students of Madhya Pradesh admitted to eligible higher-education institutions.",
+      "benefit_hi": "पात्र उच्च शिक्षण संस्थानों में प्रवेश लेने वाले मध्य प्रदेश के मेधावी विद्यार्थियों को शुल्क सहायता।",
+      "summary_en": "State merit scheme: Class 12 marks above the cut-off, admission through an entrance exam to a listed institution, family income up to Rs 6 lakh.",
+      "summary_hi": "मध्य प्रदेश मेधावी विद्यार्थी योजना कक्षा 12 अंक छात्रवृत्ति इंजीनियरिंग फीस।",
+      "tags": ["madhya pradesh", "mp", "scholarship", "merit", "fee", "engineering", "student", "state"],
+      "source": {"url": "https://scholarshipportal.mp.nic.in", "title": "MP Scholarship Portal", "effective_date": "2017-01-01", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in", "title": "myScheme listing", "last_checked": "2026-12-09"}],
+      "criteria": [
+        {"id": "state", "field": "state", "op": "eq", "value": "Madhya Pradesh",
+         "label_en": "Resident of Madhya Pradesh", "label_hi": "मध्य प्रदेश का निवासी",
+         "clause": "Applicant must be a domicile of Madhya Pradesh."},
+        {"id": "student", "field": "is_student", "op": "is_true",
+         "label_en": "Currently a student", "label_hi": "वर्तमान में छात्र है",
+         "clause": "Student admitted to a higher-education course."},
+        {"id": "income", "field": "income_annual", "op": "lte", "value": 600000,
+         "label_en": "Family income up to Rs 6 lakh per year", "label_hi": "पारिवारिक आय ₹6 लाख प्रति वर्ष तक",
+         "clause": "Annual family income must not exceed Rs 6 lakh."},
+        {"id": "marks", "field": "class12_percent", "op": "gte", "value": 70,
+         "label_en": "Class 12 marks at least 70%", "label_hi": "कक्षा 12 में कम से कम 70% अंक",
+         "clause": "Minimum qualifying marks in the Class 12 board examination."},
+        {"id": "admission", "field": null, "op": "manual",
+         "verify_note": "Admission must be through a recognised entrance exam / merit list at a listed institution. Confirm with the institute.",
+         "label_en": "Admission via an eligible entrance exam to a listed institution", "label_hi": "पात्र प्रवेश परीक्षा से सूचीबद्ध संस्थान में प्रवेश",
+         "clause": "Admission through an approved entrance examination at eligible institutions."}
+      ],
+      "documents": [
+        {"name": "Class 12 marksheet", "name_hi": "कक्षा 12 की अंकतालिका", "where": "Your school / board", "where_hi": "आपका स्कूल / बोर्ड"},
+        {"name": "Domicile certificate (Madhya Pradesh)", "name_hi": "मूल निवासी प्रमाण पत्र (मध्य प्रदेश)", "where": "MP e-District portal / Tehsil", "where_hi": "एमपी ई-डिस्ट्रिक्ट पोर्टल / तहसील"},
+        {"name": "Income certificate", "name_hi": "आय प्रमाण पत्र", "where": "MP e-District portal / Tehsil", "where_hi": "एमपी ई-डिस्ट्रिक्ट पोर्टल / तहसील"},
+        {"name": "Admission letter and entrance exam scorecard", "name_hi": "प्रवेश पत्र और प्रवेश परीक्षा स्कोरकार्ड", "where": "Your institute / exam body", "where_hi": "आपका संस्थान / परीक्षा संस्था"}
+      ],
+      "apply": {"mode": "MP Scholarship Portal", "url": "https://scholarshipportal.mp.nic.in", "steps": ["Register on the MP Scholarship Portal.", "Fill the application and upload documents.", "Submit and get it verified by the institute."]}
+    },
+    {
+      "id": "pmmvy",
+      "name": "Pradhan Mantri Matru Vandana Yojana",
+      "name_hi": "प्रधानमंत्री मातृ वंदना योजना",
+      "authority": "Ministry of Women & Child Development",
+      "level": "central", "state": null,
+      "category": "women_child",
+      "audience": ["any"],
+      "benefit_en": "Cash support of Rs 5,000 in instalments to pregnant and lactating women for the first living child.",
+      "benefit_hi": "पहले जीवित बच्चे के लिए गर्भवती और स्तनपान कराने वाली महिलाओं को किस्तों में ₹5,000।",
+      "summary_en": "Maternity cash benefit for pregnant and lactating women aged 19 and above, for the first living child.",
+      "summary_hi": "गर्भवती महिलाओं के लिए मातृत्व लाभ गर्भावस्था नकद सहायता।",
+      "tags": ["pregnant", "maternity", "women", "mother", "child", "nutrition"],
+      "source": {"url": "https://pmmvy.wcd.gov.in", "title": "PMMVY guidelines", "effective_date": "2017-01-01", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/pmmvy", "title": "myScheme listing", "last_checked": "2026-12-11"}],
+      "criteria": [
+        {"id": "gender", "field": "gender", "op": "eq", "value": "female",
+         "label_en": "Woman", "label_hi": "महिला",
+         "clause": "Pregnant and lactating women."},
+        {"id": "preg", "field": "is_pregnant", "op": "is_true",
+         "label_en": "Currently pregnant (or lactating)", "label_hi": "वर्तमान में गर्भवती (या स्तनपान कराने वाली)",
+         "clause": "Pregnant women and lactating mothers."},
+        {"id": "age", "field": "age", "op": "gte", "value": 19,
+         "label_en": "Age 19 or above", "label_hi": "आयु 19 वर्ष या अधिक",
+         "clause": "Beneficiary must be 19 years of age or above."},
+        {"id": "first", "field": null, "op": "manual",
+         "verify_note": "Benefit applies to the first living child (and, under Mission Shakti, a second child if a girl). Confirm at the Anganwadi centre.",
+         "label_en": "First living child (rule applies as per guidelines)", "label_hi": "पहला जीवित बच्चा (दिशानिर्देशों के अनुसार)",
+         "clause": "Cash incentive for the first living child of the family."}
+      ],
+      "documents": [
+        {"name": "Mother and Child Protection (MCP) card", "name_hi": "मातृ एवं शिशु सुरक्षा (MCP) कार्ड", "where": "Anganwadi / health centre", "where_hi": "आंगनवाड़ी / स्वास्थ्य केंद्र"},
+        {"name": "Bank / post office passbook", "name_hi": "बैंक / डाकघर पासबुक", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"},
+        {"name": "Aadhaar card (keep it with you; never share the number or OTP here)", "name_hi": "आधार कार्ड (अपने पास रखें; नंबर या OTP यहाँ साझा न करें)", "where": "Already issued", "where_hi": "पहले से जारी"}
+      ],
+      "apply": {"mode": "Anganwadi centre or health facility", "url": "https://pmmvy.wcd.gov.in", "steps": ["Visit the nearest Anganwadi or health centre.", "Fill the application form with the MCP card.", "Submit at each instalment stage."]}
+    },
+    {
+      "id": "ssy",
+      "name": "Sukanya Samriddhi Yojana",
+      "name_hi": "सुकन्या समृद्धि योजना",
+      "authority": "Ministry of Finance (India Post / banks)",
+      "level": "central", "state": null,
+      "category": "women_child",
+      "audience": ["any"],
+      "benefit_en": "Small-savings account for a girl child with a government-set interest rate and tax benefits.",
+      "benefit_hi": "बालिका के लिए लघु बचत खाता, सरकार द्वारा तय ब्याज दर और कर लाभ।",
+      "summary_en": "Savings account opened by a parent or guardian for a girl child below 10 years of age.",
+      "summary_hi": "10 वर्ष से कम आयु की बेटी के लिए बचत खाता बालिका सुकन्या।",
+      "tags": ["girl child", "daughter", "savings", "education", "marriage"],
+      "source": {"url": "https://www.indiapost.gov.in/Financial/Pages/Content/Sukanya-Samriddhi-Accounts.aspx", "title": "SSY India Post", "effective_date": "2015-01-22", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.nsiindia.gov.in", "title": "National Savings Institute", "last_checked": "2026-12-10"}],
+      "criteria": [
+        {"id": "girl", "field": "has_girl_child_under10", "op": "is_true",
+         "label_en": "Has a girl child below 10 years", "label_hi": "10 वर्ष से कम की बेटी है",
+         "clause": "Account may be opened for a girl child up to 10 years of age."}
+      ],
+      "documents": [
+        {"name": "Girl child's birth certificate", "name_hi": "बेटी का जन्म प्रमाण पत्र", "where": "Municipality / Gram Panchayat registrar", "where_hi": "नगरपालिका / ग्राम पंचायत रजिस्ट्रार"},
+        {"name": "Parent / guardian ID and address proof", "name_hi": "माता-पिता / अभिभावक का पहचान और पते का प्रमाण", "where": "Already issued", "where_hi": "पहले से जारी"}
+      ],
+      "apply": {"mode": "Post office or authorised bank", "url": "https://www.indiapost.gov.in", "steps": ["Visit a post office or authorised bank.", "Fill the SSY account form with the documents.", "Make the initial deposit."]}
+    },
+    {
+      "id": "eshram",
+      "name": "e-Shram (Unorganised Workers Registration)",
+      "name_hi": "ई-श्रम (असंगठित श्रमिक पंजीकरण)",
+      "authority": "Ministry of Labour & Employment",
+      "level": "central", "state": null,
+      "category": "labour",
+      "audience": ["worker", "vendor", "farmer"],
+      "benefit_en": "National database registration with an e-Shram card and accident insurance cover; gateway to other worker benefits.",
+      "benefit_hi": "ई-श्रम कार्ड के साथ राष्ट्रीय डेटाबेस में पंजीकरण और दुर्घटना बीमा; अन्य श्रमिक लाभों का प्रवेश द्वार।",
+      "summary_en": "Registration for unorganised workers aged 16 to 59 who are not EPFO/ESIC members and not income tax payers. Migrant workers included.",
+      "summary_hi": "असंगठित श्रमिक प्रवासी मजदूर पंजीकरण 16 से 59 वर्ष।",
+      "tags": ["worker", "labour", "migrant", "unorganised", "informal", "registration", "insurance"],
+      "source": {"url": "https://eshram.gov.in", "title": "e-Shram portal", "effective_date": "2021-08-26", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/e-shram", "title": "myScheme listing", "last_checked": "2026-12-12"}],
+      "criteria": [
+        {"id": "occ", "field": "occupation", "op": "in", "value": ["worker", "vendor", "farmer"],
+         "label_en": "Works in the unorganised sector (labour, vending, agriculture)", "label_hi": "असंगठित क्षेत्र में काम करता है (मजदूरी, फेरी, खेती)",
+         "clause": "Unorganised worker: not an EPFO/ESIC member and engaged in an informal occupation."},
+        {"id": "age", "field": "age", "op": "between", "value": [16, 59],
+         "label_en": "Age between 16 and 59", "label_hi": "आयु 16 से 59 वर्ष के बीच",
+         "clause": "Age between 16 and 59 years."},
+        {"id": "epfo", "field": "epfo_esi_member", "op": "is_false",
+         "label_en": "Not an EPFO / ESIC member", "label_hi": "EPFO / ESIC सदस्य नहीं",
+         "clause": "Should not be a member of EPFO or ESIC."},
+        {"id": "tax", "field": "income_tax_payer", "op": "is_false",
+         "label_en": "Not an income-tax payer", "label_hi": "आयकर दाता नहीं",
+         "clause": "Should not be an income tax payer."}
+      ],
+      "documents": [
+        {"name": "Aadhaar-linked mobile number (no number or OTP is shared here)", "name_hi": "आधार से जुड़ा मोबाइल नंबर (नंबर या OTP यहाँ साझा नहीं होता)", "where": "Your own phone", "where_hi": "आपका फोन"},
+        {"name": "Bank account details (IFSC and account)", "name_hi": "बैंक खाते का विवरण (IFSC और खाता)", "where": "Your passbook", "where_hi": "आपकी पासबुक"}
+      ],
+      "apply": {"mode": "Self-registration or CSC", "url": "https://eshram.gov.in", "steps": ["Open the e-Shram portal or visit a CSC.", "Verify with the Aadhaar-linked mobile.", "Fill occupation and bank details and download the card."]}
+    },
+    {
+      "id": "pm_svanidhi",
+      "name": "PM SVANidhi (Street Vendor Loan)",
+      "name_hi": "पीएम स्वनिधि (रेहड़ी-पटरी ऋण)",
+      "authority": "Ministry of Housing & Urban Affairs",
+      "level": "central", "state": null,
+      "category": "livelihood",
+      "audience": ["vendor"],
+      "benefit_en": "Collateral-free working-capital loan for street vendors, with an interest subsidy for timely repayment.",
+      "benefit_hi": "रेहड़ी-पटरी वालों के लिए बिना गारंटी कार्यशील पूंजी ऋण, समय पर चुकाने पर ब्याज सब्सिडी।",
+      "summary_en": "Working-capital loans for street vendors who were vending on or before 24 March 2020 and hold a vending certificate or letter of recommendation.",
+      "summary_hi": "रेहड़ी पटरी ठेला फेरी विक्रेता ऋण स्वनिधि।",
+      "tags": ["street vendor", "loan", "credit", "hawker", "urban", "livelihood"],
+      "source": {"url": "https://pmsvanidhi.mohua.gov.in", "title": "PM SVANidhi guidelines", "effective_date": "2020-06-01", "last_checked": "2026-12-15"},
+      "alt_sources": [{"url": "https://www.myscheme.gov.in/schemes/pm-svanidhi", "title": "myScheme listing", "last_checked": "2026-12-12"}],
+      "criteria": [
+        {"id": "occ", "field": "occupation", "op": "eq", "value": "vendor",
+         "label_en": "Is a street vendor", "label_hi": "रेहड़ी-पटरी विक्रेता है",
+         "clause": "Street vendors engaged in vending in urban areas."},
+        {"id": "cov", "field": null, "op": "manual",
+         "verify_note": "Needs a Certificate of Vending / ID card or a Letter of Recommendation from the Urban Local Body, and vending on or before 24 Mar 2020.",
+         "label_en": "Vending certificate / Letter of Recommendation from the Urban Local Body", "label_hi": "नगर निकाय का वेंडिंग प्रमाण पत्र / अनुशंसा पत्र",
+         "clause": "Vendors with a Certificate of Vending or Letter of Recommendation from the ULB."}
+      ],
+      "documents": [
+        {"name": "Certificate of Vending or Letter of Recommendation", "name_hi": "वेंडिंग प्रमाण पत्र या अनुशंसा पत्र", "where": "Urban Local Body (Municipality)", "where_hi": "नगर निकाय (नगर पालिका)"},
+        {"name": "Bank account details", "name_hi": "बैंक खाते का विवरण", "where": "Your bank branch", "where_hi": "आपकी बैंक शाखा"},
+        {"name": "Aadhaar card (keep it with you; never share the number or OTP here)", "name_hi": "आधार कार्ड (अपने पास रखें; नंबर या OTP यहाँ साझा न करें)", "where": "Already issued", "where_hi": "पहले से जारी"}
+      ],
+      "apply": {"mode": "PM SVANidhi portal or CSC", "url": "https://pmsvanidhi.mohua.gov.in", "steps": ["Apply on the portal or via a CSC.", "Get ULB verification.", "Loan is sanctioned by the lender."]}
+    }
+  ]
+}
