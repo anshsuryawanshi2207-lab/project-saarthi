@@ -13,8 +13,8 @@
 ![Languages](https://img.shields.io/badge/languages-Hindi%20%C2%B7%20English-D9780F)
 ![Offline](https://img.shields.io/badge/works-offline%2C%20no%20API%20key-14594A)
 
-**GENISYS '27 · E-Cell MNIT Jaipur · Problem Statement 02 · Governance & Social Impact**
-Team **DOOMS** · IIIT Nagpur
+
+
 
 <br>
 
